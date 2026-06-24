@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+<ui:composition>
+	<caf_f:view pageManagedBean="TaskSearchDefaultviewView"
+		preferencesBean="TaskSearch">
+		<caf_f:design-time-attribute name="portlet" value="TaskSearch"></caf_f:design-time-attribute>
+		<caf_f:design-time-attribute name="convertedFile" value="true"></caf_f:design-time-attribute>
+		<caf_h:panelBlock id="blockPanel">
+			<caf_h:outputText style="font-size:25px;&#10;margin-bottom:15px;"
+				id="htmlOutputText" value="Student Search"></caf_h:outputText>
+		</caf_h:panelBlock>
+		<caf_h:form onmousemove=" " onmouseup=" " defaultFocus="_first"
+			onmouseover=" " id="taskSearchForm" onkeydown=" " onclick=" "
+			onkeyup=" " onkeypress=" " ondblclick=" " onmouseout=" "
+			onmousedown=" ">
+			<caf_h:panelBlock id="sharedMessagingBlockPanel">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<caf_h:scriptBlock id="commonFunctionalityScript"
+					value="window.onload = function() {&#10;&#10;CAF.model('#{activePageBean.clientIds[&quot;taskSearchForm:studRefNo&quot;]}').setFocused(true);&#10;&#10;}&#10;sharedMessaging=function(a,b,c){&#10;		CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorTitle&quot;]}').setValue(a);&#10;		CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorStyle&quot;]}').setValue(b);&#10;		CAF.model('#{activePageBean.clientIds[&quot;hiddenClientSideErrorMessage&quot;]}').setValue(c);&#10;		CAF.model('#{activePageBean.clientIds[&quot;clientSideMessageHiddenCmd&quot;]}').raise();&#10;}&#10;&#10;validateAndShow=function(postcode,panel){&#10; if(postcode!=null){&#10;	var pValue = postcode.getValue();&#10;	if(pValue == '' || pValue==null){&#10;		window.sharedMessaging(&quot;Loan&quot;,&quot;warning&quot;,&quot;Please enter a valid Postcode&quot;);&#10;		return false;&#10;	}&#10;	else{&#10;		if(pValue.trim().length &lt;= 0){&#10;			window.sharedMessaging(&quot;Loan&quot;,&quot;warning&quot;,&quot;Please enter a valid Postcode&quot;);&#10;			return false;&#10;		}&#10;		else{&#10;					panel.setVisible(true);&#10;		}			&#10;	}&#10;}&#10;else{&#10;	window.sharedMessaging(&quot;Loan&quot;,&quot;warning&quot;,&quot;Postcode filed not found&quot;);&#10;	return false;&#10;}	&#10;}&#10;&#10;"></caf_h:scriptBlock>
+				<caf_h:asyncCommandHidden
+					refresh="taskSearchForm:clientSideErrorBlockPanel"
+					action="#{TaskSearchDefaultviewView.createClientSideError}"
+					id="clientSideMessageHiddenCmd"></caf_h:asyncCommandHidden>
+				<caf_h:panelBlock id="clientSideErrorBlockPanel">
+					<h:inputHidden id="hiddenClientSideErrorTitle"
+						value="#{TaskSearchDefaultviewView.clientSideError.title}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorStyle"
+						value="#{TaskSearchDefaultviewView.clientSideError.style}"></h:inputHidden>
+					<h:inputHidden id="hiddenClientSideErrorMessage"
+						value="#{TaskSearchDefaultviewView.clientSideError.message}"></h:inputHidden>
+					<caf_h:scriptBlock id="sharedMessageTagScript"
+						value="#{TaskSearchDefaultviewView.createErrorTag.result.sharedMessage}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+				<caf_h:panelBlock id="errorBlockPanel">
+					<caf_h:scriptBlock
+						rendered='#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.result.error_boolean == "true"}'
+						id="createStudSearchqueryInclTasksErrorScript"
+						value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.result.error_text}"></caf_h:scriptBlock>
+				</caf_h:panelBlock>
+			</caf_h:panelBlock>
+			<caf_h:outputHorizontalRule id="horizontalRule"></caf_h:outputHorizontalRule>
+			<caf_h:panelStaticRow width="100%" id="taskSearchCriteriaRow">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<caf_h:panelStaticCell width="50%" id="staticCell">
+					<caf_h:panelPropertyGroup id="propertyGroup" label="Student Search">
+						<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+						<f:facet name="label"></f:facet>
+						<caf_h:panelPropertyLine labelWidth="170px" id="propertyLine1"
+							label="Student Reference Number">
+							<caf_h:inputText id="studRefNo"
+								value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.parameters.createStudSearchqueryInput.stud_ref_no}"
+								maxlength="10" width="input20">
+								<caf_f:validateRegExpr pattern="^[[\d]+[\*]?]{0,10}$"
+									customErrorMsg="numbers only here"></caf_f:validateRegExpr>
+							</caf_h:inputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine labelWidth="170px" id="propertyLine2"
+							label="SLC Reference Number">
+							<caf_h:inputText id="slcRef"
+								value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.parameters.createStudSearchqueryInput.slc_reference}"
+								maxlength="10" onclick=" " width="input20"></caf_h:inputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine labelWidth="170px" id="propertyLine3"
+							label="NI Number">
+							<caf_h:inputText id="nino"
+								value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.parameters.createStudSearchqueryInput.nino}"
+								maxlength="9" width="input20"></caf_h:inputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine labelWidth="170px" id="propertyLine4"
+							label="Forenames">
+							<caf_h:inputText onmousemove=" " onfocus=" " onmouseup=" "
+								onmouseover=" " onselect=" " id="forenames" onkeydown=" "
+								value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.parameters.createStudSearchqueryInput.forenames}"
+								onblur=" " maxlength="25" onclick=" " onkeyup=" " onchange=" "
+								onkeypress=" " ondblclick=" " onmouseout=" " width="input20"
+								onmousedown=" ">
+								<caf_f:validateRegExpr
+									pattern="^(\*?[A-Za-z]*\*?-?'?[A-Za-z\s]*){0,25}$"
+									customErrorMsg="Only letters, spaces, one apostrophe, one hyphen and/or wildcard (*) allowed here."></caf_f:validateRegExpr>
+							</caf_h:inputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine labelWidth="170px" id="propertyLine5"
+							label="Surname">
+							<caf_h:inputText id="surname"
+								value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.parameters.createStudSearchqueryInput.surname}"
+								maxlength="25" onclick=" " width="input20">
+								<caf_f:validateRegExpr
+									pattern="^(\*?[A-Za-z]*\*?-?'?[A-Za-z]*){0,25}$"
+									customErrorMsg="Only letters, one apostrophe, one hyphen and/or wildcard (*) allowed here."></caf_f:validateRegExpr>
+							</caf_h:inputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine labelWidth="170px" id="propertyLine6"
+							label="Date Of Birth">
+							<caf_h:inputText id="dob"
+								value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.parameters.createStudSearchqueryInput.dob}"
+								maxlength="10" width="input20"></caf_h:inputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine labelWidth="170px" id="postCodeProperty"
+							label="Post Code">
+							<caf_h:inputText onmousemove=" " onfocus=" " onmouseup=" "
+								onmouseover=" " onselect=" " id="postCode" onkeydown=" "
+								value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.parameters.createStudSearchqueryInput.postcode}"
+								onblur=" " maxlength="8" onclick=" " onkeyup=" " onchange=" "
+								onkeypress=" " ondblclick=" " onmouseout=" " width="input20"
+								onmousedown=" "></caf_h:inputText>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine labelWidth="170px" id="propertyLine8"
+							label="Include Task Details">
+							<caf_h:selectBooleanCheckbox id="incTaskDets"
+								value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.parameters.createStudSearchqueryInput.includeTaskDetails}"
+								width="input20">
+								<caf_f:convertBoolean></caf_f:convertBoolean>
+							</caf_h:selectBooleanCheckbox>
+						</caf_h:panelPropertyLine>
+						<caf_h:panelPropertyLine rendered="false" labelWidth="170px"
+							id="propertyLine" label="Include GRASS records">
+							<caf_h:selectBooleanCheckbox onmousemove=" " onfocus=" "
+								onmouseup=" " onmouseover=" " id="incGrassDets" onkeydown=" "
+								value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.parameters.createStudSearchqueryInput.includeGRASSDetails}"
+								onblur=" " onclick=" " onkeyup=" " onchange=" " onkeypress=" "
+								ondblclick=" " onmouseout=" " onmousedown=" "></caf_h:selectBooleanCheckbox>
+						</caf_h:panelPropertyLine>
+						<caf_h:asyncCommandButton
+							action="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.refresh}"
+							id="button" value="Search"
+							refresh="taskSearchForm:searchResultsPanel"></caf_h:asyncCommandButton>
+					</caf_h:panelPropertyGroup>
+				</caf_h:panelStaticCell>
+				<caf_h:panelStaticCell width="50%" id="staticCell1" height="315px">
+					<caf_h:panelPropertyGroup id="propertyGroup1"
+						label="Search Parameters">
+						<f:facet name="label"></f:facet>
+						<caf_h:panelPropertyLine labelWidth="170px" id="propertyLine9"
+							label="Maximum Search Results">
+							<caf_h:inputText id="maxResults"
+								value="#{TaskSearchDefaultviewView.createStudSearchqueryInclTasks.parameters.createStudSearchqueryInput.maxresults}"
+								width="input6"></caf_h:inputText>
+						</caf_h:panelPropertyLine>
+					</caf_h:panelPropertyGroup>
+				</caf_h:panelStaticCell>
+			</caf_h:panelStaticRow>
+			<caf_h:panelPropertyGroup id="taskSearchResultsPanel"
+				label="Search Results">
+				<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+				<f:facet name="label"></f:facet>
+				<caf_h:dataAsyncTree
+					rowClasses="portlet-section-body,portlet-section-alternate"
+					id="taskSearchResultsAsyncTree"
+					value="#{TaskSearchDefaultviewView.treeResultProvider}"
+					var="result" headerClass="portlet-section-subheader"
+					footerClass="portlet-section-footer"
+					selectedRowClass="portlet-section-selected" width="100%" rowHeight="30px">
+					<caf_f:design-time-attribute name="rolledUp" value="false"></caf_f:design-time-attribute>
+					<f:facet name="caption"></f:facet>
+					<f:facet name="header"></f:facet>
+					<f:facet name="footer">
+						<caf_h:dataPrevNext id="prevNext" showAlways="true">
+							<caf_h:panelBlock style="text-align:center;" id="blockPanel">
+								<caf_h:dataTotal id="dataTotal"></caf_h:dataTotal>
+							</caf_h:panelBlock>
+						</caf_h:dataPrevNext>
+					</f:facet>
+					<f:facet name="empty"></f:facet>
+					<caf_h:dataTreeToggle width="6.66%" id="taskSearchTreeControl">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText1" value="Node Name"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText" value="#{result.nodeName}"></caf_h:outputText>
+					</caf_h:dataTreeToggle>
+					<caf_h:columnStandard label="Row ID" sort="#{result.rowID}"
+						rendered="false" width="6.66%" id="htmlTableColumn2">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText3" value="Row ID"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText2" value="#{result.rowID}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Parent Row ID"
+						sort="#{result.parentRowID}" rendered="false" width="6.66%"
+						id="htmlTableColumn3">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText5" value="Parent Row ID"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText4"
+							value="#{result.parentRowID}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Node Name" sort="#{result.nodeName}"
+						rendered="false" width="6.66%" id="htmlTableColumn4">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText7" value="Node Name"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText6" value="#{result.nodeName}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Stud_ref_no"
+						sort="#{result.stud_ref_no}" width="6.66%" id="htmlTableColumn5">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText9" value="Student Reference"></caf_h:outputText>
+						</f:facet>
+						<caf_h:commandLink
+							action="#{TaskSearchDefaultviewView.enterStudent}"
+							id="htmlCommandLink2">
+							<caf_h:outputText id="htmlOutputText32"
+								value="#{result.stud_ref_no}"></caf_h:outputText>
+							<f:param name="studRefNo" value="#{result.stud_ref_no}"></f:param>
+						</caf_h:commandLink>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="No Tasks" sort="#{result.noTasks}"
+						width="6.66%" id="htmlTableColumn6">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText11" value="No Tasks"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText10" value="#{result.noTasks}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Scottish_cand"
+						sort="#{result.scottish_cand}" width="6.66%" id="htmlTableColumn7">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText13" value="Scottish Cand"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText12"
+							value="#{result.scottish_cand}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Ni_no" sort="#{result.ni_no}"
+						width="6.66%" id="htmlTableColumn8">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText15" value="NiNo"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText14" value="#{result.ni_no}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Forenames" sort="#{result.forenames}"
+						width="6.66%" id="htmlTableColumn9">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText17" value="Forename"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText16"
+							value="#{result.forenames}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Surname" sort="#{result.surname}"
+						width="6.66%" id="htmlTableColumn10">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText19" value="Surname"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText18" value="#{result.surname}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Dob" sort="#{result.dob}"
+						width="6.66%" id="htmlTableColumn11">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText21" value="Date of Birth"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText20" value="#{result.dob}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Post_code" sort="#{result.post_code}"
+						width="6.66%" id="htmlTableColumn12">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText23" value="Postcode"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText id="htmlOutputText22"
+							value="#{result.post_code}"></caf_h:outputText>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Task ID" sort="#{result.taskID}"
+						width="6.66%" id="htmlTableColumn13">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText25" value="Task ID"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText rendered='#{result.userCanAccept != "true"}'
+							id="htmlOutputText30" value="#{result.taskID}"></caf_h:outputText>
+						<caf_h:commandLink
+							action="#{TaskSearchDefaultviewView.acceptAndOpenTask}"
+							id="htmlCommandLink1"
+							rendered='#{result.userCanAccept == "true"}'>
+							<caf_h:outputText id="htmlOutputText31" value="#{result.taskID}"></caf_h:outputText>
+							<f:param name="currentTaskID" value="#{result.taskID}"></f:param>
+							<f:param name="parentRowID" value="#{result.parentRowID}"></f:param>
+							<f:param name="currentRowID" value="#{result.rowID}"></f:param>
+						</caf_h:commandLink>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard label="Name" sort="#{result.name}"
+						width="6.66%" id="htmlTableColumn14">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText27" value="Task Name"></caf_h:outputText>
+						</f:facet>
+						<caf_h:outputText rendered="#{result.userCanAccept != true}"
+							id="htmlOutputText26" value="#{result.name}"></caf_h:outputText>
+						<caf_h:commandLink
+							action="#{TaskSearchDefaultviewView.acceptAndOpenTask}"
+							id="htmlCommandLink" rendered='#{result.userCanAccept == "true"}'>
+							<caf_h:outputText id="htmlOutputText24" value="#{result.name}"></caf_h:outputText>
+							<f:param name="currentTaskID" value="#{result.taskID}"></f:param>
+							<f:param name="parentRowID" value="#{result.parentRowID}"></f:param>
+							<f:param name="currentRowID" value="#{result.rowID}"></f:param>
+						</caf_h:commandLink>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard width="6.66%" id="htmlTableColumn15">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText28" value="AssignedTo"></caf_h:outputText>
+						</f:facet>
+						<caf_h:dataSimpleList var="assignedToList" rows="10"
+							id="assignedToList"
+							value="#{TaskSearchDefaultviewView.treeResultProvider.assignedToList}" rowHeight="15px">
+							<caf_h:outputText id="htmlOutputText" value="#{assignedToList}"></caf_h:outputText>
+						</caf_h:dataSimpleList>
+					</caf_h:columnStandard>
+					<caf_h:columnStandard width="6.66%" id="htmlTableColumn16">
+						<f:facet name="header">
+							<caf_h:outputText id="htmlOutputText29" value="AcceptedBy"></caf_h:outputText>
+						</f:facet>
+						<caf_h:dataSimpleList var="acceptedByList" rows="10"
+							rendered="false" id="acceptedByList"
+							value="#{TaskSearchDefaultviewView.treeResultProvider.acceptedByList}">
+							<caf_h:outputText id="htmlOutputText"
+								value="#{result.acceptedByList}"></caf_h:outputText>
+						</caf_h:dataSimpleList>
+						<caf_h:dataIterator var="row" raw="true" id="iterator" rows="10"
+							value="#{TaskSearchDefaultviewView.treeResultProvider.acceptedByList}">
+							<caf_h:outputText raw="true" id="htmlOutputText" value="#{row}"></caf_h:outputText>
+						</caf_h:dataIterator>
+					</caf_h:columnStandard>
+					<caf_h:columnHidden id="htmlTableColumn">
+						<f:facet name="header"></f:facet>
+						<caf_h:outputText id="htmlOutputText8"
+							value="#{result.stud_crse_year_id}"></caf_h:outputText>
+					</caf_h:columnHidden>
+					<caf_h:columnHidden id="htmlTableColumn1">
+						<f:facet name="header"></f:facet>
+						<caf_h:outputText id="htmlOutputText33"
+							value="#{result.userCanAccept}"></caf_h:outputText>
+					</caf_h:columnHidden>
+				</caf_h:dataAsyncTree>
+			</caf_h:panelPropertyGroup>
+			<caf_h:formattedMessages id="errorMessages" showDetail="false"></caf_h:formattedMessages>
+		</caf_h:form>
+	</caf_f:view>
+</ui:composition>
+</html>

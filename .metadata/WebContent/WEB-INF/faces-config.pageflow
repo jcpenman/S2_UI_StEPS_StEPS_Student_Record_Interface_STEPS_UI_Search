@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf12021237094370" configfile="/STEPS_UI_Search/WebContent/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="StudentFreeSearch/*" x="122" y="178" id="pf12047270914370" referenceLink="//@navigationRule.0/@fromViewId|" path="StudentFreeSearch/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentFreeSearch/default.view" x="122" y="562" id="pf12047270914372" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" path="/StudentFreeSearch/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentFreeSearchResults/*" x="122" y="1330" id="pf12047270914373" referenceLink="//@navigationRule.1/@fromViewId|" path="StudentFreeSearchResults/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentFreeSearchResults/default.view" x="122" y="1714" id="pf12047270914375" referenceLink="//@navigationRule.1/@navigationCase.0/@toViewId|" path="/StudentFreeSearchResults/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentRecord/*" x="122" y="2098" id="pf12047270914376" referenceLink="//@navigationRule.2/@fromViewId|" path="StudentRecord/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentRecord/default.view" x="122" y="2866" id="pf12047270914378" referenceLink="//@navigationRule.2/@navigationCase.0/@toViewId|" path="/StudentRecord/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentFreeSearchSinglePortlet/*" x="122" y="946" id="pf12047270914379" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf120472709143710" path="StudentFreeSearchSinglePortlet/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="StudentFreeSearchSinglePortlet/default.view" x="338" y="946" id="pf120472709143711" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf120472709143710" path="/StudentFreeSearchSinglePortlet/default.view"/>
+  <nodes xsi:type="pageflow:PFPage" name="TaskSearch/*" x="122" y="2482" id="pf120472709143712" referenceLink="//@navigationRule.2/@fromViewId|" outlinks="pf120472709143713 pf120472709143714" path="TaskSearch/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="TaskSearch/default.view" x="338" y="2482" id="pf120472709143715" referenceLink="//@navigationRule.2/@navigationCase.0/@toViewId|" inlinks="pf120472709143713 pf120472709143714" path="/TaskSearch/default.view"/>
+  <links id="pf120472709143710" target="pf120472709143711" source="pf12047270914379" outcome="default"/>
+  <links id="pf120472709143713" target="pf120472709143715" source="pf120472709143712" outcome="default"/>
+  <links id="pf120472709143714" target="pf120472709143715" source="pf120472709143712" outcome="default"/>
+</pageflow:Pageflow>

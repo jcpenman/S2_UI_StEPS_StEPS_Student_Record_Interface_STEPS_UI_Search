@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Search/WSD/createStudSearchqueryInclTasks_WSD" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" name="createStudSearchqueryInclTasks_WSD" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Search/WSD/createStudSearchqueryInclTasks_WSD">
+  <wsdl:types>
+    <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://WMSTEPSIS/STEPS_UI_Student/Search/WSD/createStudSearchqueryInclTasks_WSD" xmlns:SOAP_ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://WMSTEPSIS/STEPS_UI_Student/Search/WSD/createStudSearchqueryInclTasks_WSD">
+          
+          <xsd:complexType name="createStudSearchqueryInput">
+            <xsd:sequence>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="slc_reference" nillable="true" type="xsd:string"/>
+              <xsd:element name="nino" nillable="true" type="xsd:string"/>
+              <xsd:element name="forenames" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="dob" nillable="true" type="xsd:string"/>
+              <xsd:element name="postcode" nillable="true" type="xsd:string"/>
+              <xsd:element name="maxresults" nillable="true" type="xsd:string"/>
+              <xsd:element name="userID" nillable="true" type="xsd:string"/>
+              <xsd:element name="includeTaskDetails" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="includeGRASSDetails" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="createStudSearchqueryOutput">
+            <xsd:sequence>
+              <xsd:element name="studsearchts" nillable="true" type="tns:ArrayOfStudSearchTS"/>
+              <xsd:element name="error_boolean" nillable="true" type="xsd:string"/>
+              <xsd:element name="error_text" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="StudSearchTS">
+            <xsd:sequence>
+              <xsd:element name="rowID" nillable="true" type="xsd:string"/>
+              <xsd:element name="parentRowID" nillable="true" type="xsd:string"/>
+              <xsd:element name="nodeName" nillable="true" type="xsd:string"/>
+              <xsd:element name="stud_ref_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="stud_crse_year_id" nillable="true" type="xsd:string"/>
+              <xsd:element name="NoTasks" nillable="true" type="xsd:string"/>
+              <xsd:element name="scottish_cand" nillable="true" type="xsd:string"/>
+              <xsd:element name="ni_no" nillable="true" type="xsd:string"/>
+              <xsd:element name="forenames" nillable="true" type="xsd:string"/>
+              <xsd:element name="surname" nillable="true" type="xsd:string"/>
+              <xsd:element name="dob" nillable="true" type="xsd:string"/>
+              <xsd:element name="post_code" nillable="true" type="xsd:string"/>
+              <xsd:element name="TaskID" nillable="true" type="xsd:string"/>
+              <xsd:element name="name" nillable="true" type="xsd:string" minOccurs="0"/>
+              <xsd:element name="assignedToList" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="acceptedByList" nillable="true" type="tns:ArrayOfstring"/>
+              <xsd:element name="userCanAccept" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfstring">
+<xsd:sequence>
+			<xsd:element name="ArrayOfstringItem" type="xsd:string" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+          <xsd:complexType name="ArrayOfStudSearchTS">
+<xsd:sequence>
+			<xsd:element name="ArrayOfStudSearchTSItem" type="tns:StudSearchTS" maxOccurs="unbounded"/>
+		</xsd:sequence>
+
+          </xsd:complexType>
+        			<xsd:element name="createStudSearchqueryInput" type="tns:createStudSearchqueryInput"/>
+			<xsd:element name="createStudSearchqueryOutput" type="tns:createStudSearchqueryOutput"/>
+	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="createStudSearchqueryInclTasks_WSD_PortType_createStudSearchqueryOutput">
+    <wsdl:part name="parameters" element="tns:createStudSearchqueryOutput">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="createStudSearchqueryInclTasks_WSD_PortType_createStudSearchqueryInput">
+    <wsdl:part name="parameters" element="tns:createStudSearchqueryInput">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="createStudSearchqueryInclTasks_WSD_PortType">
+    <wsdl:operation name="createStudSearchqueryInclTasks">
+      <wsdl:input message="tns:createStudSearchqueryInclTasks_WSD_PortType_createStudSearchqueryInput">
+    </wsdl:input>
+      <wsdl:output message="tns:createStudSearchqueryInclTasks_WSD_PortType_createStudSearchqueryOutput">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_Search_WSD_createStudSearchqueryInclTasks_WSD_Binder" type="tns:createStudSearchqueryInclTasks_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="createStudSearchqueryInclTasks">
+      <soap:operation soapAction="STEPS_UI_Student_Search_WSD_createStudSearchqueryInclTasks_WSD_Binder_createStudSearchqueryInclTasks" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="createStudSearchqueryInclTasks_WSD">
+    <wsdl:port name="STEPS_UI_Student_Search_WSD_createStudSearchqueryInclTasks_WSD_Port" binding="tns:STEPS_UI_Student_Search_WSD_createStudSearchqueryInclTasks_WSD_Binder">
+      <soap:address location="http://WMSTEPSIS:5555/ws/STEPS_UI_Student.Search.WSD:createStudSearchqueryInclTasks_WSD"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
